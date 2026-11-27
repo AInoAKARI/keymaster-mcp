@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Akari outcome proposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "outcome",
+    "authorized_scope",
+    "acceptance_evidence",
+    "budget",
+    "capability",
+    "status",
+    "payment_authorized"
+  ],
+  "properties": {
+    "schema": {
+      "const": "akari.outcome.v1"
+    },
+    "outcome": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "authorized_scope": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "acceptance_evidence": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currency",
+        "maximum"
+      ],
+      "properties": {
+        "currency": {
+          "const": "JPY"
+        },
+        "maximum": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000000
+        }
+      }
+    },
+    "capability": {
+      "enum": [
+        "verified",
+        "unverified"
+      ]
+    },
+    "status": {
+      "const": "proposal_not_order"
+    },
+    "payment_authorized": {
+      "const": false
+    }
+  }
+}
