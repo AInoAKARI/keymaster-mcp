@@ -20,6 +20,10 @@ This is a **public synthetic simulation**, not a connection to your accounts. It
 
 For an actual integration or a quote for bounded implementation work, use the [public-safe integration request form](https://github.com/AInoAKARI/keymaster-mcp/issues/new?template=integration-request.yml). The open-source software stays free; paid custom work is optional.
 
+## Free outcome contract builder
+
+[Download the standalone HTML](https://raw.githubusercontent.com/AInoAKARI/keymaster-mcp/main/docs/value-circuit.html) and open it locally to turn a task into a structured proposal with authorized scope, acceptance evidence and budget ceiling. No account or API required. The output is not an order or payment authorization. [Inspect source](./docs/value-circuit.html).
+
 ## Experience the philosophy without a credential
 
 ```bash
