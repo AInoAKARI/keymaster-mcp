@@ -40,6 +40,22 @@ Acceptance evidence can include:
 - an intended recipient acknowledgement;
 - an integrity hash of the evidence packet.
 
+## Managed transport credential compatibility
+
+A managed-secret runtime may be able to attach an Authorization header without exposing the underlying credential to the model. If a provider documents both header and body credential locations, validate the credential transport **before** enforcing a required body field.
+
+A concrete external demand is [Frantic board #610](https://github.com/auscaster/frantic-board/issues/610): the reporter describes a documented Bearer path being rejected by a body-only validator on two endpoints. That report is not our own live observation; we have not authenticated to or modified Frantic. It is not a funded bounty.
+
+The [small reference implementation](../examples/managed-bearer/normalize.mjs) and [regression cases](../examples/managed-bearer/normalize.test.mjs) show how an integration can preserve compatibility without giving the model a raw credential:
+
+```bash
+node --test examples/managed-bearer/normalize.test.mjs
+```
+
+Use this only in the trusted server-side adapter after parsing the request body. It is not authentication. Pass the normalized credential into the existing verification and agent-ownership checks; do not change permission, claim, or rotation semantics. The example token alphabet follows a conventional Bearer token form: use your existing issuer's validator if it differs. Reject duplicate Authorization fields at the HTTP adapter before a framework discards them. Reject conflicting credential locations. Do not return or log the successful normalization object, credential, header, or body secret. Treat both fields as sensitive in trace and error handling.
+
+Keep the OpenAPI and MCP transport contracts consistent with the supported credential locations. A successful synthetic case is not production acceptance. Verify equivalent authorized header-only/body-only requests against the service's existing test fixtures, invalid credentials, error/log redaction, and the recipient's observed result.
+
 ## Stage 3 — count an external result
 
 Use Outcome Contract at the workflow's approval boundary.
