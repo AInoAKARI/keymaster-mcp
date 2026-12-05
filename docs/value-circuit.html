@@ -21,15 +21,18 @@ small{color:#625b70}
 <label for="cap">Execution capability</label><select id="cap"><option value="unverified">Unverified</option><option value="verified">Verified by operator</option></select>
 <label for="delivery">Proposed delivery date or window (must be agreed separately)</label><input id="delivery" maxlength="160" placeholder="Not yet agreed" required>
 <label for="cancel">Cancellation / refund terms to agree before order</label><textarea id="cancel" maxlength="1000" required placeholder="For example: cancellation before work starts; partial-work handling; refund method and timing"></textarea>
-<label for="expiry">Quote validity / expiry</label><input id="expiry" type="date" required>
-<p><small>Generating or sharing this file is not an order, contract, payment authorization, or delivery guarantee. No payment should be taken until scope, access, acceptance, delivery, cancellation/refund terms and capacity are explicitly agreed by both parties.</small></p>
+<label for="expiry">Quote validity / expiry (today or later)</label><input id="expiry" type="date" required>
+<p><small>Generating or sharing this file is not an order, contract, payment authorization, or delivery guarantee. No payment should be taken until scope, access, acceptance, delivery, cancellation/refund terms and capacity are explicitly agreed by both parties. The quote expiry is not a delivery date.</small></p>
 <button type="submit">Generate proposal JSON</button>
 </form>
 <pre id="result" aria-live="polite">Your proposal appears here.</pre>
 <button id="save" disabled>Save JSON locally</button>
 <script>
 let proposal=null;const el=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+el('expiry').min=today();
 el('f').addEventListener('submit',e=>{e.preventDefault();
+if(el('expiry').value<today()){proposal=null;el('save').disabled=true;el('result').textContent='Quote validity must be today or a future date. It is not a delivery date.';return}
 proposal={schema:'akari.outcome.v2',outcome:el('out').value.trim(),authorized_scope:el('scope').value.trim(),acceptance_evidence:el('evidence').value.trim(),budget:{currency:'JPY',maximum:Number(el('budget').value)},capability:el('cap').value,proposed_delivery:el('delivery').value.trim(),cancellation_refund_terms_to_agree:el('cancel').value.trim(),quote_valid_until:el('expiry').value,status:'proposal_not_order',payment_authorized:false};
 if(!proposal.outcome||!proposal.authorized_scope||!proposal.acceptance_evidence||!proposal.proposed_delivery||!proposal.cancellation_refund_terms_to_agree||!proposal.quote_valid_until){proposal=null;el('save').disabled=true;el('result').textContent='Complete every field.';return}
 el('result').textContent=JSON.stringify(proposal,null,2);el('save').disabled=false});
