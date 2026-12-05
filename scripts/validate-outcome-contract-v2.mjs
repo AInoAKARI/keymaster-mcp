@@ -3,6 +3,12 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
+function isCalendarDate(value) {
+  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
 function validate(value, schema, path = "$") {
   const errors = [];
   const fail = (message) => errors.push(`${path}: ${message}`);
@@ -21,7 +27,7 @@ function validate(value, schema, path = "$") {
     if (typeof value !== "string") return [`${path}: expected string`];
     if (schema.minLength !== undefined && value.length < schema.minLength) fail(`must contain at least ${schema.minLength} character(s)`);
     if (schema.maxLength !== undefined && value.length > schema.maxLength) fail(`must contain at most ${schema.maxLength} character(s)`);
-    if (schema.format === "date" && !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) fail("must use YYYY-MM-DD date format");
+    if (schema.format === "date" && !isCalendarDate(value)) fail("must be a real calendar date in YYYY-MM-DD format");
   } else if (schema.type === "integer") {
     if (!Number.isSafeInteger(value)) return [`${path}: expected safe integer`];
     if (schema.minimum !== undefined && value < schema.minimum) fail(`must be >= ${schema.minimum}`);
@@ -50,7 +56,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     try {
       const errors = await validateFile(file);
       if (errors.length) {
-        console.error(errors.join("\n"));
+        console.error(errors.join("\\n"));
         process.exitCode = 1;
       } else {
         console.log("PASS: valid akari.outcome.v2 proposal (not an order or payment authorization)");
