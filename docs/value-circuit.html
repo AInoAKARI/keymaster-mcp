@@ -1,1 +1,38 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Akari — Agent Outcome Contract</title><style>body{font:16px system-ui;max-width:760px;margin:40px auto;padding:0 20px;background:#faf8ff;color:#252039}h1{font-size:2rem}label{display:block;margin:16px 0 4px}input,textarea,select,button{font:inherit;padding:10px;border:1px solid #b8adc9;border-radius:8px;box-sizing:border-box;width:100%}button{background:#59409a;color:white;margin-top:12px;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px;border-radius:12px}a{color:#59409a}</style><h1>Turn an AI task into a verifiable outcome.</h1><p>Free, local-first outcome contract builder. No account, API key, payment or data transmission required. Do not enter secrets or personal data.</p><form id="f"><label>Desired outcome</label><textarea id="out" required maxlength="1000"></textarea><label>Authorized scope (public or non-sensitive only)</label><textarea id="scope" required maxlength="1000"></textarea><label>Acceptance evidence</label><textarea id="evidence" required maxlength="1000"></textarea><label>Budget ceiling (JPY; zero is valid)</label><input id="budget" type="number" min="0" max="100000000" step="1" value="0" required><label>Execution capability</label><select id="cap"><option value="unverified">Unverified</option><option value="verified">Verified by operator</option></select><button>Generate outcome contract</button></form><pre id="result" aria-live="polite">Your contract appears here.</pre><button id="save" disabled>Save JSON locally</button><p>Need implementation help? <a href="https://github.com/AInoAKARI/keymaster-mcp/issues/new?template=integration-request.yml">Open a scoped integration inquiry</a>. No automatic purchase or delivery guarantee. Share only non-sensitive information.</p><script>let contract=null;const el=id=>document.getElementById(id);el('f').addEventListener('submit',e=>{e.preventDefault();contract={schema:'akari.outcome.v1',outcome:el('out').value.trim(),authorized_scope:el('scope').value.trim(),acceptance_evidence:el('evidence').value.trim(),budget:{currency:'JPY',maximum:Number(el('budget').value)},capability:el('cap').value,status:'proposal_not_order',payment_authorized:false};if(!contract.outcome||!contract.authorized_scope||!contract.acceptance_evidence){contract=null;el('save').disabled=true;el('result').textContent='Complete all three text fields.';return}el('result').textContent=JSON.stringify(contract,null,2);el('save').disabled=false});el('save').onclick=()=>{if(!contract)return;const u=URL.createObjectURL(new Blob([JSON.stringify(contract,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='akari-outcome.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};</script></html>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akari — Verifiable Outcome Proposal</title>
+<style>
+body{font:16px system-ui;max-width:760px;margin:32px auto;padding:0 18px;background:#faf8ff;color:#252039}
+label{display:block;margin:15px 0 5px;font-weight:600}
+input,textarea,select,button{font:inherit;padding:10px;border:1px solid #b8adc9;border-radius:8px;box-sizing:border-box;width:100%}
+textarea{min-height:74px}button{background:#59409a;color:white;margin-top:12px;cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px;border-radius:12px}
+small{color:#625b70}
+</style>
+<h1>Turn an AI task into a verifiable outcome proposal.</h1>
+<p>Free, local-first builder. No account, API key, payment or data transmission. Use public-safe, non-sensitive information only.</p>
+<form id="f">
+<label for="out">Desired outcome</label><textarea id="out" maxlength="1000" required></textarea>
+<label for="scope">Authorized scope</label><textarea id="scope" maxlength="1000" required></textarea>
+<label for="evidence">Acceptance evidence (what an independent reviewer can inspect)</label><textarea id="evidence" maxlength="1000" required></textarea>
+<label for="budget">Budget ceiling (JPY; zero is valid)</label><input id="budget" type="number" min="0" max="100000000" step="1" value="0" required>
+<label for="cap">Execution capability</label><select id="cap"><option value="unverified">Unverified</option><option value="verified">Verified by operator</option></select>
+<label for="delivery">Proposed delivery date or window (must be agreed separately)</label><input id="delivery" maxlength="160" placeholder="Not yet agreed" required>
+<label for="cancel">Cancellation / refund terms to agree before order</label><textarea id="cancel" maxlength="1000" required placeholder="For example: cancellation before work starts; partial-work handling; refund method and timing"></textarea>
+<label for="expiry">Quote validity / expiry</label><input id="expiry" type="date" required>
+<p><small>Generating or sharing this file is not an order, contract, payment authorization, or delivery guarantee. No payment should be taken until scope, access, acceptance, delivery, cancellation/refund terms and capacity are explicitly agreed by both parties.</small></p>
+<button type="submit">Generate proposal JSON</button>
+</form>
+<pre id="result" aria-live="polite">Your proposal appears here.</pre>
+<button id="save" disabled>Save JSON locally</button>
+<script>
+let proposal=null;const el=id=>document.getElementById(id);
+el('f').addEventListener('submit',e=>{e.preventDefault();
+proposal={schema:'akari.outcome.v2',outcome:el('out').value.trim(),authorized_scope:el('scope').value.trim(),acceptance_evidence:el('evidence').value.trim(),budget:{currency:'JPY',maximum:Number(el('budget').value)},capability:el('cap').value,proposed_delivery:el('delivery').value.trim(),cancellation_refund_terms_to_agree:el('cancel').value.trim(),quote_valid_until:el('expiry').value,status:'proposal_not_order',payment_authorized:false};
+if(!proposal.outcome||!proposal.authorized_scope||!proposal.acceptance_evidence||!proposal.proposed_delivery||!proposal.cancellation_refund_terms_to_agree||!proposal.quote_valid_until){proposal=null;el('save').disabled=true;el('result').textContent='Complete every field.';return}
+el('result').textContent=JSON.stringify(proposal,null,2);el('save').disabled=false});
+el('save').addEventListener('click',()=>{if(!proposal)return;const u=URL.createObjectURL(new Blob([JSON.stringify(proposal,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='akari-outcome-proposal-v2.json';a.click();URL.revokeObjectURL(u)});
+</script>
+</html>
