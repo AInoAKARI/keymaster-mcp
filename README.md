@@ -22,7 +22,7 @@ For an actual integration or a quote for bounded implementation work, use the [p
 
 ## Free outcome contract builder
 
-[Download the standalone HTML](https://raw.githubusercontent.com/AInoAKARI/keymaster-mcp/main/docs/value-circuit.html) and open it locally to turn a task into a structured proposal with authorized scope, acceptance evidence and budget ceiling. No account or API required. The output is not an order or payment authorization. [Inspect source](./docs/value-circuit.html).
+[Download the standalone HTML](https://raw.githubusercontent.com/AInoAKARI/keymaster-mcp/main/docs/value-circuit.html) and open it locally to turn a task into a structured proposal with authorized scope, acceptance evidence and budget ceiling. No account or API required. The output is not an order or payment authorization. [Inspect source](./docs/value-circuit.html). The [v2 JSON Schema](./docs/outcome-contract-v2.schema.json) defines the proposal shape; a [synthetic, zero-budget example](./docs/examples/outcome-contract-v2.synthetic.json) shows the fields without using customer data. `status` remains `proposal_not_order` and `payment_authorized` remains `false`.
 
 ## Experience the philosophy without a credential
 
