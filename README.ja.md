@@ -31,6 +31,14 @@ $skill-installer install https://github.com/AInoAKARI/keymaster-mcp/tree/main/sk
 
 判定結果には、採用できる証拠、不足している証拠、次に行う検証、判定が証明する範囲が含まれます。
 
+### 無料のOutcome Contract提案ビルダー
+
+[提案ビルダーHTMLを開く](https://raw.githubusercontent.com/AInoAKARI/keymaster-mcp/main/docs/value-circuit.html)と、ブラウザー内だけで、希望する成果・許可範囲・検収証拠・予算上限・実行能力・納期案・キャンセル/返金条件をJSONにできます。アカウント、APIキー、支払い、外部送信は不要です。
+
+- [v2 JSON Schema](./docs/outcome-contract-v2.schema.json)
+- [合成データだけのゼロ円サンプル](./docs/examples/outcome-contract-v2.synthetic.json)
+- 生成結果は常に `status=proposal_not_order` / `payment_authorized=false`。見積依頼や契約、注文、決済承認ではありません。
+
 ## 2. AIへ秘密鍵を見せず、使える能力だけ確認させる
 
 `@akari-os/keymaster-mcp` は、HashiCorp Vaultにある認証情報の存在・利用可否・健全性を確認する、**秘密値を返さない読み取り専用MCP**です。
@@ -47,6 +55,14 @@ claude mcp add keymaster -- npx -y @akari-os/keymaster-mcp \
 - `list_secrets`：許可されたパスをメタデータとして確認
 - `healthcheck`：サーバー内部で各サービスへ実測し、状態だけ返す
 - `rotate_secret`：秘密値を受け取らず、安全な更新経路だけ返す
+
+## 有償の個別実装について
+
+Keymaster MCPとOutcome Contractは無料のオープンソースです。既存OSSの利用に料金はかかりません。有償の個別実装は任意で、[公開導入相談フォーム](https://github.com/AInoAKARI/keymaster-mcp/issues/new?template=integration-request.yml)から、公開して問題のない範囲で相談できます。
+
+相談を送っただけで契約や請求は発生しません。作業範囲、権限、成果物、検収条件、対応能力、納期、料金、キャンセル/返金条件を個別に確認・合意する前に、支払いを求めません。旧来の1万円は市場検証されていない暫定値であり、販売リンクは停止中です。24時間解決や納品は保証していません。
+
+公開Issueに秘密鍵、トークン、非公開URL、顧客情報、機密要件を書かないでください。
 
 ## この仕組みが守る3つのこと
 
