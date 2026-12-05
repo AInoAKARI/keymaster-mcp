@@ -14,7 +14,7 @@ const valid = {
   capability: "verified",
   proposed_delivery: "Within a separately agreed window",
   cancellation_refund_terms_to_agree: "Agree before any order; no payment taken yet",
-  quote_valid_until: "2026-12-31",
+  quote_valid_until: "2028-02-29",
   status: "proposal_not_order",
   payment_authorized: false
 };
@@ -30,7 +30,7 @@ async function withProposal(value, run) {
   }
 }
 
-test("accepts a valid zero-budget proposal", async () => {
+test("accepts a valid zero-budget proposal and leap day", async () => {
   await withProposal(valid, async file => assert.deepEqual(await validateFile(file), []));
 });
 
@@ -54,8 +54,16 @@ test("rejects a negative or fractional budget", async () => {
   }
 });
 
-test("rejects an invalid date and unknown capability", async () => {
+test("rejects an invalid date shape and unknown capability", async () => {
   await withProposal({ ...valid, quote_valid_until: "tomorrow", capability: "guaranteed" }, async file => {
     assert.ok((await validateFile(file)).length >= 2);
   });
+});
+
+test("rejects impossible calendar dates", async () => {
+  for (const quote_valid_until of ["2026-02-29", "2026-04-31", "2026-13-01"]) {
+    await withProposal({ ...valid, quote_valid_until }, async file => {
+      assert.match((await validateFile(file)).join("\n"), /real calendar date/);
+    });
+  }
 });
