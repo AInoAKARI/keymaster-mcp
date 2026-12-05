@@ -1,0 +1,16 @@
+{
+  "schema": "akari.outcome.v2",
+  "outcome": "A reproducible local test demonstrates that the integration rejects an expired credential without exposing the credential value.",
+  "authorized_scope": "Use only the public demo repository and synthetic fixtures. No production systems, customer data, private endpoints, or live credentials.",
+  "acceptance_evidence": "Reviewer can run the documented command, observe the expected rejection status, and inspect a redacted test report showing zero credential disclosure.",
+  "budget": {
+    "currency": "JPY",
+    "maximum": 0
+  },
+  "capability": "unverified",
+  "proposed_delivery": "Illustrative only: mutually agreed date after feasibility review",
+  "cancellation_refund_terms_to_agree": "Before any order, both parties must agree in writing on cancellation before work starts, treatment of partial work, refund eligibility, method, and timing. No payment is authorized by this proposal.",
+  "quote_valid_until": "2026-12-31",
+  "status": "proposal_not_order",
+  "payment_authorized": false
+}
